@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package proto;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "gophkeeper/pkg/proto";
+
+// Сервис для управления данными пользователя
+service Keeper {
+    // Добавление новой записи
+    rpc AddItem(AddItemRequest) returns (AddItemResponse);
+    // Получение записи по ID
+    rpc GetItem(GetItemRequest) returns (GetItemResponse);
+    // Получение списка всех записей пользователя
+    rpc ListItems(ListItemsRequest) returns (ListItemsResponse);
+    // Удаление записи
+    rpc DeleteItem(DeleteItemRequest) returns (DeleteItemResponse);
+}
+
+// Enum для типов данных
+enum DataType {
+    DATA_TYPE_UNSPECIFIED = 0;
+    LOGIN_PASSWORD = 1;
+    TEXT = 2;
+    BINARY = 3;
+    BANK_CARD = 4;
+}
+
+// Сообщение, представляющее одну запись данных
+message DataItem {
+    string id = 1;
+    DataType type = 2;
+    bytes data = 3; // Зашифрованные данные
+    string metadata = 4; // Зашифрованные метаданные
+    google.protobuf.Timestamp created_at = 5;
+    google.protobuf.Timestamp updated_at = 6;
+}
+
+// Запрос на добавление записи
+message AddItemRequest {
+    DataType type = 1;
+    bytes data = 2;
+    string metadata = 3;
+}
+
+// Ответ на добавление записи
+message AddItemResponse {
+    string id = 1;
+}
+
+// Запрос на получение записи
+message GetItemRequest {
+    string id = 1;
+}
+
+// Ответ на получение записи
+message GetItemResponse {
+    DataItem item = 1;
+}
+
+// Запрос на получение списка записей
+message ListItemsRequest {
+    // Можно добавить поля для пагинации в будущем
+}
+
+// Ответ на получение списка записей
+message ListItemsResponse {
+    repeated DataItem items = 1;
+}
+
+// Запрос на удаление записи
+message DeleteItemRequest {
+    string id = 1;
+}
+
+// Ответ на удаление записи
+message DeleteItemResponse {
+    // Пустой, если успешно
+} 
